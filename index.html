@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Ano Novo • Lúcia</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fontes elegantes e acolhedoras -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ice: '#F4F7FA',
+            frost: '#E8EFF5',
+            tealSoft: '#2E5B73',
+            navy: '#1E3A4C',
+            skySoft: '#DCE9F2',
+            silver: '#9EB3C2',
+            silverLight: '#CFDCE6',
+            ink: '#1F2D36',
+            muted: '#5A6E7C',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #EAF0F5;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(46, 91, 115, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(158, 179, 194, 0.22) 0%, transparent 48%);
+      color: #1F2D36;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .envelope-seal {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .envelope-seal:hover {
+      transform: scale(1.06);
+      box-shadow: 0 12px 26px rgba(30, 58, 76, 0.28);
+    }
+    .envelope-seal:active {
+      transform: scale(0.96);
+    }
+
+    .card-shadow {
+      box-shadow:
+        0 20px 45px -15px rgba(30, 58, 76, 0.14),
+        0 4px 12px -2px rgba(30, 58, 76, 0.06);
+    }
+
+    #toast {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+  </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col items-center justify-center p-4 sm:p-6">
+
+  <!-- Barra Superior Discreta: Modo Edição -->
+  <div id="topBar" class="w-full max-w-lg mb-4 flex items-center justify-between gap-2 px-1">
+    <div class="flex items-center gap-2 text-xs text-muted">
+      <span class="inline-block w-2 h-2 rounded-full bg-tealSoft"></span>
+      <span>Ano Novo 2027</span>
+    </div>
+
+    <button
+      id="toggleEditBtn"
+      type="button"
+      class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full bg-white/85 hover:bg-white text-navy border border-silverLight shadow-sm transition active:scale-95"
+    >
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z" />
+      </svg>
+      <span id="toggleEditText">Modo Edição</span>
+    </button>
+  </div>
+
+  <!-- Painel de Edição (Oculto por padrão, exclusivo para a Lúcia) -->
+  <section
+    id="editPanel"
+    class="hidden w-full max-w-lg mb-5 bg-white rounded-3xl p-5 sm:p-6 border border-silverLight card-shadow"
+  >
+    <div class="flex items-center justify-between mb-4 pb-3 border-b border-frost">
+      <div>
+        <h2 class="font-serif text-2xl font-semibold text-navy">Personalizar Mensagem</h2>
+        <p class="text-xs text-muted mt-0.5">Ajuste os valores e o nome antes de enviar para cada cliente.</p>
+      </div>
+      <button
+        id="closeEditBtn"
+        type="button"
+        class="text-xs font-medium text-navy bg-skySoft hover:bg-silverLight/70 px-3 py-1.5 rounded-full transition"
+      >
+        Ver carta
+      </button>
+    </div>
+
+    <div class="space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1">Nome do cliente (opcional)</label>
+          <input
+            id="inputClientName"
+            type="text"
+            placeholder="Ex: Dona Maria"
+            class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-ice border border-silverLight focus:outline-none focus:ring-2 focus:ring-tealSoft/40"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1">A partir de quando vale?</label>
+          <input
+            id="inputStartDate"
+            type="text"
+            value="01 de Janeiro de 2027"
+            class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-ice border border-silverLight focus:outline-none focus:ring-2 focus:ring-tealSoft/40"
+          />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-medium text-muted mb-1">Seu WhatsApp (opcional, com DDD — ex: 19999999999)</label>
+        <input
+          id="inputPhone"
+          type="tel"
+          placeholder="Deixe vazio para escolher o contato no app"
+          class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-ice border border-silverLight focus:outline-none focus:ring-2 focus:ring-tealSoft/40"
+        />
+      </div>
+
+      <div>
+        <label class="block text-xs font-medium text-muted mb-1">Serviço(s) exibido(s)</label>
+        <select
+          id="inputServiceMode"
+          class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-ice border border-silverLight focus:outline-none focus:ring-2 focus:ring-tealSoft/40 text-navy"
+        >
+          <option value="all">Todos (Limpeza, Faxina e Passar Roupas)</option>
+          <option value="limpeza">Somente Limpeza</option>
+          <option value="faxina">Somente Faxina</option>
+          <option value="passar">Somente Passar Roupas</option>
+        </select>
+      </div>
+
+      <!-- Configuração Aba 1: Limpeza -->
+      <div class="bg-ice rounded-2xl p-4 border border-frost">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-semibold text-navy flex items-center gap-1.5">
+            <span>✨</span> Limpeza
+          </h3>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs text-muted">
+            <input id="toggleLimpezaTab" type="checkbox" checked class="accent-tealSoft w-4 h-4 rounded" />
+            <span>Mostrar aba</span>
+          </label>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-muted mb-1">Valor atual (R$)</label>
+            <input
+              id="limpezaOld"
+              type="number"
+              step="1"
+              min="0"
+              value="130"
+              class="w-full px-3 py-2 text-sm rounded-xl bg-white border border-silverLight focus:outline-none focus:ring-2 focus:ring-tealSoft/40"
+            />
+          </div>
+          <div>
+            <label class="block text-xs text-muted mb-1">Novo valor 2027 (R$)</label>
+            <input
+              id="limpezaNew"
+              type="number"
+              step="1"
+              min="0"
+              value="145"
+              class="w-full px-3 py-2 text-sm rounded-xl bg-white border border-silverLight focus:outline-none focus:ring-2 focus:ring-tealSoft/40"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Configuração Aba 2: Faxina -->
+      <div class="bg-ice rounded-2xl p-4 border border-frost">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-semibold text-navy flex items-center gap-1.5">
+            <span>🏡</span> Faxina
+          </h3>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs text-muted">
+            <input id="toggleFaxinaTab" type="checkbox" checked class="accent-tealSoft w-4 h-4 rounded" />
+            <span>Mostrar aba</span>
+          </label>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-muted mb-1">Valor atual (R$)</label>
+            <input
+              id="faxinaOld"
+              type="number"
+              step="1"
+              min="0"
+              value="150"
+              class="w-full px-3 py-2 text-sm rounded-xl bg-white border border-silverLight focus:outline-none focus:ring-2 focus:ring-tealSoft/40"
+            />
+          </div>
+          <div>
+            <label class="block text-xs text-muted mb-1">Novo valor 2027 (R$)</label>
+            <input
+              id="faxinaNew"
+              type="number"
+              step="1"
+              min="0"
+              value="170"
+              class="w-full px-3 py-2 text-sm rounded-xl bg-white border border-silverLight focus:outline-none focus:ring-2 focus:ring-tealSoft/40"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Configuração Aba 3: Passar Roupas -->
+      <div class="bg-ice rounded-2xl p-4 border border-frost">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-semibold text-navy flex items-center gap-1.5">
+            <span>🧺</span> Passar Roupas
+          </h3>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs text-muted">
+            <input id="toggleIronTab" type="checkbox" checked class="accent-tealSoft w-4 h-4 rounded" />
+            <span>Mostrar aba</span>
+          </label>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-muted mb-1">Valor atual (R$)</label>
+            <input
+              id="passarOld"
+              type="number"
+              step="1"
+              min="0"
+              value="90"
+              class="w-full px-3 py-2 text-sm rounded-xl bg-white border border-silverLight focus:outline-none focus:ring-2 focus:ring-tealSoft/40"
+            />
+          </div>
+          <div>
+            <label class="block text-xs text-muted mb-1">Novo valor 2027 (R$)</label>
+            <input
+              id="passarNew"
+              type="number"
+              step="1"
+              min="0"
+              value="105"
+              class="w-full px-3 py-2 text-sm rounded-xl bg-white border border-silverLight focus:outline-none focus:ring-2 focus:ring-tealSoft/40"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-medium text-muted mb-1">Observação ou carinho extra (opcional)</label>
+        <textarea
+          id="inputExtraNote"
+          rows="2"
+          placeholder="Ex: Continuo à disposição às terças e quintas!"
+          class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-ice border border-silverLight focus:outline-none focus:ring-2 focus:ring-tealSoft/40 resize-none"
+        ></textarea>
+      </div>
+
+      <!-- Compartilhamento por Cliente -->
+      <div class="pt-4 border-t border-frost space-y-2.5">
+        <h3 class="text-sm font-semibold text-navy flex items-center gap-1.5">
+          <span>💌</span> Compartilhar com este Cliente
+        </h3>
+        <p class="text-[11px] text-muted leading-relaxed">
+          Gere um link exclusivo já com o nome, os valores e o serviço escolhidos para este cliente.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+          <button
+            id="copyLinkBtn"
+            type="button"
+            class="w-full py-2.5 px-3 rounded-xl bg-white hover:bg-frost text-navy border border-silverLight text-xs font-medium flex items-center justify-center gap-1.5 transition active:scale-[0.98]"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+            </svg>
+            <span>Copiar Link da Carta</span>
+          </button>
+          <button
+            id="sendLinkWhatsappBtn"
+            type="button"
+            class="w-full py-2.5 px-3 rounded-xl bg-tealSoft hover:bg-navy text-white text-xs font-medium flex items-center justify-center gap-1.5 shadow-sm transition active:scale-[0.98]"
+          >
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+              <path d="M12.004 2C6.48 2 2 6.48 2 12.004c0 1.91.536 3.694 1.465 5.217L2.126 21.87l4.79-1.255a9.95 9.95 0 005.088 1.393C17.528 22.008 22 17.528 22 12.004 22 6.48 17.528 2 12.004 2zm0 18.187a8.15 8.15 0 01-4.165-1.14l-.298-.177-2.842.745.758-2.771-.194-.309a8.144 8.144 0 01-1.252-4.431c0-4.513 3.672-8.185 8.193-8.185 4.513 0 8.185 3.672 8.185 8.185 0 4.521-3.672 8.183-8.185 8.183z"/>
+            </svg>
+            <span>Enviar pelo WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Container Principal (Capa / Envelope ou Carta Aberta) -->
+  <main class="w-full max-w-lg">
+
+    <!-- 1. CAPA SIMPLES: Apenas "Feliz Ano Novo" e o selo "Abrir" -->
+    <div
+      id="envelopeView"
+      role="button"
+      tabindex="0"
+      aria-label="Toque para abrir"
+      class="bg-ice rounded-[28px] border border-silverLight card-shadow overflow-hidden text-center p-10 sm:p-12 relative cursor-pointer select-none z-10 pointer-events-auto"
+    >
+      <!-- Moldura interna delicada -->
+      <div class="absolute inset-3 border border-silverLight/80 rounded-[22px] pointer-events-none"></div>
+
+      <div class="relative z-20 flex flex-col items-center py-8 pointer-events-auto">
+        <h1 class="font-serif text-4xl sm:text-[48px] leading-tight text-navy font-semibold mb-10">
+          Feliz Ano Novo
+        </h1>
+
+        <!-- Selo Azul-Petróleo Interativo -->
+        <button
+          id="openCardBtn"
+          type="button"
+          class="envelope-seal relative z-30 pointer-events-auto w-24 h-24 rounded-full bg-tealSoft text-white flex flex-col items-center justify-center shadow-lg border-4 border-ice ring-2 ring-silver/80 cursor-pointer"
+          aria-label="Abrir"
+        >
+          <svg class="w-6 h-6 mb-1 text-skySoft" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+          </svg>
+          <span class="text-[11px] uppercase tracking-[0.18em] font-semibold">Abrir</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. CONTEÚDO DA CARTA ABERTA -->
+    <article
+      id="cardView"
+      class="hidden bg-ice rounded-[28px] border border-silverLight card-shadow overflow-hidden"
+    >
+      <!-- Cabeçalho elegante em azul-marinho -->
+      <header class="bg-navy text-white px-6 pt-8 pb-7 text-center relative">
+        <button
+          id="closeCardBtn"
+          type="button"
+          class="absolute top-4 right-4 text-xs text-skySoft hover:text-white bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-full transition"
+        >
+          Fechar
+        </button>
+        <h2 id="cardGreeting" class="font-serif text-3xl sm:text-4xl font-semibold leading-tight">
+          Olá!
+        </h2>
+        <p class="text-xs sm:text-sm text-skySoft/90 mt-2 max-w-sm mx-auto leading-relaxed">
+          Quero começar agradecendo de coração por toda a confiança que você depositou no meu trabalho ao longo de 2026. Foi uma alegria cuidar da sua casa e contribuir para o seu bem-estar durante todo este ano.
+        </p>
+      </header>
+
+      <!-- Corpo da Carta -->
+      <div class="p-6 sm:p-7 space-y-5">
+        <!-- Abas de Serviços (3 abas iguais no visual) -->
+        <div id="tabsWrapper" class="flex bg-frost p-1.5 rounded-2xl border border-silverLight gap-1">
+          <button
+            id="tabLimpeza"
+            type="button"
+            class="flex-1 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium transition bg-white text-navy shadow-sm"
+          >
+            ✨ Limpeza
+          </button>
+          <button
+            id="tabFaxina"
+            type="button"
+            class="flex-1 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium transition text-muted hover:text-navy"
+          >
+            🏡 Faxina
+          </button>
+          <button
+            id="tabPassar"
+            type="button"
+            class="flex-1 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium transition text-muted hover:text-navy"
+          >
+            🧺 Passar Roupas
+          </button>
+        </div>
+
+        <!-- Mensagem no singular (sem mencionar materiais) -->
+        <div class="space-y-3 text-sm sm:text-[15px] text-ink/90 leading-relaxed text-center">
+          <p id="serviceMessage">
+            Para continuar cuidando do seu lar com todo o meu capricho, atenção aos detalhes e pontualidade, farei um pequeno ajuste anual no meu valor. Essa atualização me ajuda a acompanhar o custo de deslocamento e a valorizar toda a dedicação que coloco em cada atendimento, mantendo cada cantinho da sua casa sempre impecável e aconchegante para você.
+          </p>
+        </div>
+
+        <!-- Quadro Transparente de Valores -->
+        <div class="bg-white rounded-2xl border border-silverLight p-5 text-center shadow-sm">
+          <p class="text-[11px] uppercase tracking-[0.18em] text-muted font-medium mb-3">
+            Atualização para <span id="displayStartDate" class="text-navy font-semibold">01 de Janeiro de 2027</span>
+          </p>
+
+          <div class="flex items-center justify-center gap-4 sm:gap-6">
+            <div>
+              <span class="block text-[11px] text-muted mb-0.5">Valor atual</span>
+              <span id="displayOldPrice" class="font-serif text-2xl text-muted line-through">R$ 150,00</span>
+            </div>
+
+            <div class="text-tealSoft">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </div>
+
+            <div>
+              <span class="block text-[11px] text-tealSoft font-medium mb-0.5">Novo valor 2027</span>
+              <span id="displayNewPrice" class="font-serif text-3xl sm:text-4xl font-bold text-navy">R$ 170,00</span>
+            </div>
+          </div>
+
+          <!-- Destaque da diferença justa -->
+          <div id="diffBadge" class="mt-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-skySoft text-navy text-xs font-medium">
+            Apenas R$ 20,00 de ajuste anual
+          </div>
+        </div>
+
+        <!-- Observação Extra (só aparece se preenchida) -->
+        <div
+          id="extraNoteBox"
+          class="hidden bg-frost/80 border-l-4 border-tealSoft rounded-r-xl px-4 py-3 text-sm text-ink/85 italic"
+        >
+          <span id="displayExtraNote"></span>
+        </div>
+
+        <!-- Botões Interativos (Aceitar ou Conversar no WhatsApp) -->
+        <div class="space-y-2.5 pt-1">
+          <button
+            id="whatsappConfirmBtn"
+            type="button"
+            class="w-full py-3.5 px-4 rounded-2xl bg-tealSoft hover:bg-navy text-white font-medium text-sm shadow-md flex items-center justify-center gap-2 transition active:scale-[0.98]"
+          >
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+              <path d="M12.004 2C6.48 2 2 6.48 2 12.004c0 1.91.536 3.694 1.465 5.217L2.126 21.87l4.79-1.255a9.95 9.95 0 005.088 1.393C17.528 22.008 22 17.528 22 12.004 22 6.48 17.528 2 12.004 2zm0 18.187a8.15 8.15 0 01-4.165-1.14l-.298-.177-2.842.745.758-2.771-.194-.309a8.144 8.144 0 01-1.252-4.431c0-4.513 3.672-8.185 8.193-8.185 4.513 0 8.185 3.672 8.185 8.185 0 4.521-3.672 8.183-8.185 8.183z"/>
+            </svg>
+            <span>Aceito e quero continuar com seu trabalho</span>
+          </button>
+
+          <button
+            id="whatsappTalkBtn"
+            type="button"
+            class="w-full py-3 px-4 rounded-2xl bg-white hover:bg-frost/80 text-navy border border-silverLight font-medium text-xs sm:text-sm flex items-center justify-center gap-2 transition active:scale-[0.98]"
+          >
+            <svg class="w-4 h-4 text-tealSoft" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
+            </svg>
+            <span>Quero conversar sobre esse ajuste</span>
+          </button>
+
+          <button
+            id="copyTextBtn"
+            type="button"
+            class="w-full py-2 px-4 rounded-xl text-muted hover:text-navy font-medium text-[11px] flex items-center justify-center gap-1.5 transition"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+            </svg>
+            <span>Copiar resumo em texto</span>
+          </button>
+        </div>
+
+        <!-- Rodapé Assinado -->
+        <footer class="pt-4 border-t border-frost text-center">
+          <p class="font-serif italic text-xl text-navy">Com meu carinho e gratidão,</p>
+          <p class="font-serif text-2xl font-semibold text-tealSoft mt-0.5">Lúcia</p>
+        </footer>
+      </div>
+    </article>
+  </main>
+
+  <!-- Rodapé camuflado na mesma cor do fundo para a Lúcia acessar o modo edição -->
+  <div id="clientFooterLink" class="hidden mt-5 text-center">
+    <button
+      id="imLuciaBtn"
+      type="button"
+      class="text-[11px] text-[#EAF0F5] hover:text-[#EAF0F5] bg-transparent border-0 cursor-pointer select-none focus:outline-none"
+      aria-label="Sou a Lúcia (editar carta)"
+    >
+      Sou a Lúcia (editar carta)
+    </button>
+  </div>
+
+  <!-- Toast de confirmação -->
+  <div
+    id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-navy text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none translate-y-2 z-50"
+  >
+    Copiado com sucesso!
+  </div>
+
+  <script>
+    (function () {
+      // Estado central da aplicação
+      const state = {
+        activeTab: 'limpeza',
+        serviceMode: 'all',
+        clientName: '',
+        startDate: '01 de Janeiro de 2027',
+        phone: '',
+        showLimpezaTab: true,
+        showFaxinaTab: true,
+        showIronTab: true,
+        extraNote: '',
+        isClientView: false,
+        services: {
+          limpeza: {
+            label: 'Limpeza',
+            oldPrice: 130,
+            newPrice: 145,
+            message:
+              'Para continuar cuidando do seu lar com todo o meu capricho, atenção aos detalhes e pontualidade, farei um pequeno ajuste anual no meu valor. Essa atualização me ajuda a acompanhar o custo de deslocamento e a valorizar toda a dedicação que coloco em cada atendimento, mantendo a rotina da sua casa sempre leve e agradável.'
+          },
+          faxina: {
+            label: 'Faxina',
+            oldPrice: 150,
+            newPrice: 170,
+            message:
+              'Para continuar cuidando do seu lar com todo o meu capricho, atenção aos detalhes e pontualidade, farei um pequeno ajuste anual no meu valor. Essa atualização me ajuda a acompanhar o custo de deslocamento e a valorizar toda a dedicação que coloco em cada atendimento, mantendo cada cantinho da sua casa sempre impecável e aconchegante para você.'
+          },
+          passar: {
+            label: 'Passar Roupas',
+            oldPrice: 90,
+            newPrice: 105,
+            message:
+              'Para seguir cuidando das suas roupas com todo o meu zelo, carinho e dedicação em cada peça, farei um pequeno ajuste anual no meu valor. Essa atualização me ajuda a acompanhar o custo de deslocamento e a manter o mesmo capricho para deixar tudo sempre impecável e pronto para o seu dia a dia.'
+          }
+        }
+      };
+
+      const els = {
+        topBar: document.getElementById('topBar'),
+        clientFooterLink: document.getElementById('clientFooterLink'),
+        imLuciaBtn: document.getElementById('imLuciaBtn'),
+        toggleEditBtn: document.getElementById('toggleEditBtn'),
+        toggleEditText: document.getElementById('toggleEditText'),
+        closeEditBtn: document.getElementById('closeEditBtn'),
+        editPanel: document.getElementById('editPanel'),
+
+        inputClientName: document.getElementById('inputClientName'),
+        inputStartDate: document.getElementById('inputStartDate'),
+        inputPhone: document.getElementById('inputPhone'),
+        inputServiceMode: document.getElementById('inputServiceMode'),
+        limpezaOld: document.getElementById('limpezaOld'),
+        limpezaNew: document.getElementById('limpezaNew'),
+        faxinaOld: document.getElementById('faxinaOld'),
+        faxinaNew: document.getElementById('faxinaNew'),
+        passarOld: document.getElementById('passarOld'),
+        passarNew: document.getElementById('passarNew'),
+        toggleLimpezaTab: document.getElementById('toggleLimpezaTab'),
+        toggleFaxinaTab: document.getElementById('toggleFaxinaTab'),
+        toggleIronTab: document.getElementById('toggleIronTab'),
+        inputExtraNote: document.getElementById('inputExtraNote'),
+        copyLinkBtn: document.getElementById('copyLinkBtn'),
+        sendLinkWhatsappBtn: document.getElementById('sendLinkWhatsappBtn'),
+
+        envelopeView: document.getElementById('envelopeView'),
+        cardView: document.getElementById('cardView'),
+        openCardBtn: document.getElementById('openCardBtn'),
+        closeCardBtn: document.getElementById('closeCardBtn'),
+
+        cardGreeting: document.getElementById('cardGreeting'),
+        tabsWrapper: document.getElementById('tabsWrapper'),
+        tabLimpeza: document.getElementById('tabLimpeza'),
+        tabFaxina: document.getElementById('tabFaxina'),
+        tabPassar: document.getElementById('tabPassar'),
+        serviceMessage: document.getElementById('serviceMessage'),
+        displayStartDate: document.getElementById('displayStartDate'),
+        displayOldPrice: document.getElementById('displayOldPrice'),
+        displayNewPrice: document.getElementById('displayNewPrice'),
+        diffBadge: document.getElementById('diffBadge'),
+        extraNoteBox: document.getElementById('extraNoteBox'),
+        displayExtraNote: document.getElementById('displayExtraNote'),
+
+        whatsappConfirmBtn: document.getElementById('whatsappConfirmBtn'),
+        whatsappTalkBtn: document.getElementById('whatsappTalkBtn'),
+        copyTextBtn: document.getElementById('copyTextBtn'),
+        toast: document.getElementById('toast')
+      };
+
+      function formatBRL(value) {
+        const num = Number(value) || 0;
+        return num.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+        els.toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          els.toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+          els.toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2600);
+      }
+
+      function getVisibleTabs() {
+        const list = [];
+        if (state.showLimpezaTab) list.push('limpeza');
+        if (state.showFaxinaTab) list.push('faxina');
+        if (state.showIronTab) list.push('passar');
+        if (list.length === 0) return ['faxina'];
+        return list;
+      }
+
+      function syncModeFromChecks() {
+        const l = state.showLimpezaTab;
+        const f = state.showFaxinaTab;
+        const p = state.showIronTab;
+        if (l && f && p) state.serviceMode = 'all';
+        else if (l && !f && !p) state.serviceMode = 'limpeza';
+        else if (!l && f && !p) state.serviceMode = 'faxina';
+        else if (!l && !f && p) state.serviceMode = 'passar';
+        else state.serviceMode = 'all';
+        els.inputServiceMode.value = state.serviceMode;
+      }
+
+      function render() {
+        const cleanName = state.clientName.trim();
+        els.cardGreeting.textContent = cleanName ? 'Olá, ' + cleanName + '!' : 'Olá!';
+
+        if (state.isClientView) {
+          els.topBar.classList.add('hidden');
+          els.clientFooterLink.classList.remove('hidden');
+        } else {
+          els.topBar.classList.remove('hidden');
+          els.clientFooterLink.classList.add('hidden');
+        }
+
+        const visibleTabs = getVisibleTabs();
+        if (visibleTabs.length > 1) {
+          els.tabsWrapper.classList.remove('hidden');
+        } else {
+          els.tabsWrapper.classList.add('hidden');
+        }
+
+        if (!visibleTabs.includes(state.activeTab)) {
+          state.activeTab = visibleTabs[0];
+        }
+
+        const activeClass = 'flex-1 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium transition bg-white text-navy shadow-sm';
+        const idleClass = 'flex-1 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium transition text-muted hover:text-navy';
+
+        els.tabLimpeza.className = state.activeTab === 'limpeza' ? activeClass : idleClass;
+        els.tabFaxina.className = state.activeTab === 'faxina' ? activeClass : idleClass;
+        els.tabPassar.className = state.activeTab === 'passar' ? activeClass : idleClass;
+
+        els.tabLimpeza.classList.toggle('hidden', !state.showLimpezaTab);
+        els.tabFaxina.classList.toggle('hidden', !state.showFaxinaTab);
+        els.tabPassar.classList.toggle('hidden', !state.showIronTab);
+
+        const current = state.services[state.activeTab];
+        els.serviceMessage.textContent = current.message;
+        els.displayStartDate.textContent = state.startDate || '01 de Janeiro de 2027';
+        els.displayOldPrice.textContent = formatBRL(current.oldPrice);
+        els.displayNewPrice.textContent = formatBRL(current.newPrice);
+
+        const diff = Number(current.newPrice) - Number(current.oldPrice);
+        if (diff > 0) {
+          els.diffBadge.textContent = 'Apenas ' + formatBRL(diff) + ' de ajuste anual';
+          els.diffBadge.className =
+            'mt-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-skySoft text-navy text-xs font-medium';
+        } else if (diff === 0) {
+          els.diffBadge.textContent = 'Valor mantido para 2027';
+          els.diffBadge.className =
+            'mt-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-frost text-muted text-xs font-medium';
+        } else {
+          els.diffBadge.textContent = 'Valor especial com ' + formatBRL(Math.abs(diff)) + ' de redução';
+          els.diffBadge.className =
+            'mt-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-skySoft text-navy text-xs font-medium';
+        }
+
+        if (state.extraNote.trim()) {
+          els.extraNoteBox.classList.remove('hidden');
+          els.displayExtraNote.textContent = state.extraNote.trim();
+        } else {
+          els.extraNoteBox.classList.add('hidden');
+        }
+      }
+
+      function openCard() {
+        els.envelopeView.classList.add('hidden');
+        els.cardView.classList.remove('hidden');
+      }
+
+      function closeCard() {
+        els.cardView.classList.add('hidden');
+        els.envelopeView.classList.remove('hidden');
+      }
+
+      function toggleEditPanel() {
+        const isHidden = els.editPanel.classList.contains('hidden');
+        if (isHidden) {
+          els.editPanel.classList.remove('hidden');
+          els.toggleEditText.textContent = 'Fechar Edição';
+        } else {
+          els.editPanel.classList.add('hidden');
+          els.toggleEditText.textContent = 'Modo Edição';
+        }
+      }
+
+      function buildShareText() {
+        const greeting = state.clientName.trim() ? 'Olá, ' + state.clientName.trim() + '!' : 'Olá!';
+        const s = state.services[state.activeTab];
+        const diff = Number(s.newPrice) - Number(s.oldPrice);
+        const diffLine = diff > 0 ? ' (apenas ' + formatBRL(diff) + ' de ajuste anual)' : '';
+        const extra = state.extraNote.trim() ? '\n\n' + state.extraNote.trim() : '';
+
+        return (
+          greeting + ' ✨\n\n' +
+          'Quero agradecer de coração por toda a confiança e carinho com o meu trabalho ao longo de 2026!\n\n' +
+          'Para o ano de 2027, a partir de *' + (state.startDate || '01 de Janeiro de 2027') + '*, o valor do meu serviço de *' + s.label + '* passará de ' + formatBRL(s.oldPrice) + ' para *' + formatBRL(s.newPrice) + '*' + diffLine + '.\n\n' +
+          'Esse pequeno ajuste me ajuda a acompanhar o custo de deslocamento e a valorizar toda a dedicação e cuidado que coloco em cada atendimento para deixar seu lar sempre impecável e aconchegante.' +
+          extra + '\n\n' +
+          'Com meu carinho e gratidão,\n*Lúcia*'
+        );
+      }
+
+      function buildAcceptText() {
+        return 'Olá, Lúcia! Acabei de ler sua mensagem com muito carinho. Entendo perfeitamente o ajuste e aceito o novo valor com tranquilidade. Agradeço por toda a sua dedicação e cuidado com a minha casa, e espero que continue fazendo esse trabalho tão caprichoso em 2027!';
+      }
+
+      function buildTalkText() {
+        return 'Olá, Lúcia! Recebi e li sua mensagem de fim de ano. Valorizo muito o seu trabalho, mas gostaria de conversar com você com calma sobre esse ajuste de valor para vermos o que fica bom para nós dois.';
+      }
+
+      function encodeCartaData() {
+        const payload = {
+          n: state.clientName.trim(),
+          d: state.startDate.trim(),
+          p: state.phone.replace(/\D/g, ''),
+          m: state.serviceMode,
+          lo: Number(state.services.limpeza.oldPrice) || 0,
+          ln: Number(state.services.limpeza.newPrice) || 0,
+          fo: Number(state.services.faxina.oldPrice) || 0,
+          fn: Number(state.services.faxina.newPrice) || 0,
+          po: Number(state.services.passar.oldPrice) || 0,
+          pn: Number(state.services.passar.newPrice) || 0,
+          tl: state.showLimpezaTab ? 1 : 0,
+          tf: state.showFaxinaTab ? 1 : 0,
+          tp: state.showIronTab ? 1 : 0,
+          e: state.extraNote.trim()
+        };
+        const jsonStr = JSON.stringify(payload);
+        const bytes = new TextEncoder().encode(jsonStr);
+        let binary = '';
+        bytes.forEach(function (b) { binary += String.fromCharCode(b); });
+        return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      function decodeToken(token) {
+        const base64 = token.replace(/-/g, '+').replace(/_/g, '/');
+        const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4);
+        const binary = atob(padded);
+        const bytes = Uint8Array.from(binary, function (c) { return c.charCodeAt(0); });
+        const jsonStr = new TextDecoder().decode(bytes);
+        return JSON.parse(jsonStr);
+      }
+
+      function loadFromUrlParams() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          let token = params.get('c');
+          if (!token && window.location.hash.startsWith('#d=')) {
+            token = window.location.hash.slice(3);
+          }
+          if (!token) return;
+
+          const data = decodeToken(token);
+
+          if (typeof data.n === 'string') state.clientName = data.n;
+          if (typeof data.d === 'string' && data.d) state.startDate = data.d;
+          if (typeof data.p === 'string') state.phone = data.p;
+
+          if (data.lo !== undefined) state.services.limpeza.oldPrice = data.lo;
+          if (data.ln !== undefined) state.services.limpeza.newPrice = data.ln;
+          if (data.fo !== undefined) state.services.faxina.oldPrice = data.fo;
+          if (data.fn !== undefined) state.services.faxina.newPrice = data.fn;
+          if (data.po !== undefined) state.services.passar.oldPrice = data.po;
+          if (data.pn !== undefined) state.services.passar.newPrice = data.pn;
+
+          if (data.tl !== undefined || data.tf !== undefined || data.tp !== undefined) {
+            state.showLimpezaTab = data.tl !== 0;
+            state.showFaxinaTab = data.tf !== 0;
+            state.showIronTab = data.tp !== 0;
+            syncModeFromChecks();
+          } else if (data.m === 'both' || data.m === 'all') {
+            state.serviceMode = 'all';
+            state.showLimpezaTab = true;
+            state.showFaxinaTab = true;
+            state.showIronTab = true;
+          } else if (data.m === 'limpeza') {
+            state.serviceMode = 'limpeza';
+            state.showLimpezaTab = true;
+            state.showFaxinaTab = false;
+            state.showIronTab = false;
+          } else if (data.m === 'faxina') {
+            state.serviceMode = 'faxina';
+            state.showLimpezaTab = false;
+            state.showFaxinaTab = true;
+            state.showIronTab = false;
+          } else if (data.m === 'passar') {
+            state.serviceMode = 'passar';
+            state.showLimpezaTab = false;
+            state.showFaxinaTab = false;
+            state.showIronTab = true;
+          }
+
+          if (typeof data.e === 'string') state.extraNote = data.e;
+
+          els.inputClientName.value = state.clientName;
+          els.inputStartDate.value = state.startDate;
+          els.inputPhone.value = state.phone;
+          els.inputServiceMode.value = state.serviceMode;
+          els.limpezaOld.value = state.services.limpeza.oldPrice;
+          els.limpezaNew.value = state.services.limpeza.newPrice;
+          els.faxinaOld.value = state.services.faxina.oldPrice;
+          els.faxinaNew.value = state.services.faxina.newPrice;
+          els.passarOld.value = state.services.passar.oldPrice;
+          els.passarNew.value = state.services.passar.newPrice;
+          els.toggleLimpezaTab.checked = state.showLimpezaTab;
+          els.toggleFaxinaTab.checked = state.showFaxinaTab;
+          els.toggleIronTab.checked = state.showIronTab;
+          els.inputExtraNote.value = state.extraNote;
+
+          state.isClientView = true;
+        } catch (err) {
+          // Ignora caso o link esteja incompleto
+        }
+      }
+
+      function buildPersonalUrl() {
+        const base = window.location.href.split('?')[0].split('#')[0];
+        return base + '?c=' + encodeCartaData();
+      }
+
+      function copyToClipboard(text, successMsg) {
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.focus();
+          textarea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textarea);
+          showToast(successMsg);
+        } catch (err) {
+          showToast('Não foi possível copiar automaticamente.');
+        }
+      }
+
+      // Eventos de abertura
+      els.openCardBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        openCard();
+      });
+      els.envelopeView.addEventListener('click', function () {
+        openCard();
+      });
+      els.envelopeView.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openCard();
+        }
+      });
+      els.closeCardBtn.addEventListener('click', closeCard);
+
+      // Eventos do modo edição
+      els.toggleEditBtn.addEventListener('click', toggleEditPanel);
+      els.imLuciaBtn.addEventListener('click', function () {
+        state.isClientView = false;
+        els.editPanel.classList.remove('hidden');
+        els.toggleEditText.textContent = 'Fechar Edição';
+        render();
+      });
+      els.closeEditBtn.addEventListener('click', function () {
+        els.editPanel.classList.add('hidden');
+        els.toggleEditText.textContent = 'Modo Edição';
+        openCard();
+      });
+
+      // Abas de serviço
+      els.tabLimpeza.addEventListener('click', function () {
+        state.activeTab = 'limpeza';
+        render();
+      });
+      els.tabFaxina.addEventListener('click', function () {
+        state.activeTab = 'faxina';
+        render();
+      });
+      els.tabPassar.addEventListener('click', function () {
+        state.activeTab = 'passar';
+        render();
+      });
+
+      // Sincronização dos campos de edição
+      els.inputClientName.addEventListener('input', function (e) {
+        state.clientName = e.target.value;
+        render();
+      });
+      els.inputStartDate.addEventListener('input', function (e) {
+        state.startDate = e.target.value;
+        render();
+      });
+      els.inputPhone.addEventListener('input', function (e) {
+        state.phone = e.target.value;
+      });
+      els.inputServiceMode.addEventListener('change', function (e) {
+        state.serviceMode = e.target.value;
+        if (state.serviceMode === 'all') {
+          state.showLimpezaTab = true;
+          state.showFaxinaTab = true;
+          state.showIronTab = true;
+        } else {
+          state.showLimpezaTab = state.serviceMode === 'limpeza';
+          state.showFaxinaTab = state.serviceMode === 'faxina';
+          state.showIronTab = state.serviceMode === 'passar';
+        }
+        els.toggleLimpezaTab.checked = state.showLimpezaTab;
+        els.toggleFaxinaTab.checked = state.showFaxinaTab;
+        els.toggleIronTab.checked = state.showIronTab;
+        render();
+      });
+      els.limpezaOld.addEventListener('input', function (e) {
+        state.services.limpeza.oldPrice = e.target.value;
+        render();
+      });
+      els.limpezaNew.addEventListener('input', function (e) {
+        state.services.limpeza.newPrice = e.target.value;
+        render();
+      });
+      els.faxinaOld.addEventListener('input', function (e) {
+        state.services.faxina.oldPrice = e.target.value;
+        render();
+      });
+      els.faxinaNew.addEventListener('input', function (e) {
+        state.services.faxina.newPrice = e.target.value;
+        render();
+      });
+      els.passarOld.addEventListener('input', function (e) {
+        state.services.passar.oldPrice = e.target.value;
+        render();
+      });
+      els.passarNew.addEventListener('input', function (e) {
+        state.services.passar.newPrice = e.target.value;
+        render();
+      });
+      els.toggleLimpezaTab.addEventListener('change', function (e) {
+        state.showLimpezaTab = e.target.checked;
+        if (!getVisibleTabs().length) state.showLimpezaTab = true;
+        els.toggleLimpezaTab.checked = state.showLimpezaTab;
+        syncModeFromChecks();
+        render();
+      });
+      els.toggleFaxinaTab.addEventListener('change', function (e) {
+        state.showFaxinaTab = e.target.checked;
+        if (!state.showLimpezaTab && !state.showFaxinaTab && !state.showIronTab) {
+          state.showFaxinaTab = true;
+          els.toggleFaxinaTab.checked = true;
+        }
+        syncModeFromChecks();
+        render();
+      });
+      els.toggleIronTab.addEventListener('change', function (e) {
+        state.showIronTab = e.target.checked;
+        if (!state.showLimpezaTab && !state.showFaxinaTab && !state.showIronTab) {
+          state.showIronTab = true;
+          els.toggleIronTab.checked = true;
+        }
+        syncModeFromChecks();
+        render();
+      });
+      els.inputExtraNote.addEventListener('input', function (e) {
+        state.extraNote = e.target.value;
+        render();
+      });
+
+      // Compartilhamento
+      els.copyLinkBtn.addEventListener('click', function () {
+        copyToClipboard(buildPersonalUrl(), 'Link copiado!');
+      });
+
+      els.sendLinkWhatsappBtn.addEventListener('click', function () {
+        const link = buildPersonalUrl();
+        const greeting = state.clientName.trim() ? 'Olá, ' + state.clientName.trim() + '!' : 'Olá!';
+        const msg =
+          greeting + ' Tudo bem?\n\n' +
+          'Preparei uma mensagem de fim de ano com muito carinho para você. É só tocar no link abaixo para abrir:\n\n' +
+          link + '\n\n' +
+          'Com carinho, Lúcia.';
+        window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+      });
+
+      // Respostas do cliente no WhatsApp
+      els.whatsappConfirmBtn.addEventListener('click', function () {
+        const text = encodeURIComponent(buildAcceptText());
+        const digits = state.phone.replace(/\D/g, '');
+        const url = digits
+          ? 'https://wa.me/55' + digits.replace(/^55/, '') + '?text=' + text
+          : 'https://wa.me/?text=' + text;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+
+      els.whatsappTalkBtn.addEventListener('click', function () {
+        const text = encodeURIComponent(buildTalkText());
+        const digits = state.phone.replace(/\D/g, '');
+        const url = digits
+          ? 'https://wa.me/55' + digits.replace(/^55/, '') + '?text=' + text
+          : 'https://wa.me/?text=' + text;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+
+      els.copyTextBtn.addEventListener('click', function () {
+        copyToClipboard(buildShareText(), 'Texto copiado! Agora é só colar no WhatsApp.');
+      });
+
+      // Inicialização
+      loadFromUrlParams();
+      render();
+    })();
+  </script>
+</body>
+</html>
